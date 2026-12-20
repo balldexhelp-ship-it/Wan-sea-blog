@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>WAN SEA blog board</title>
 
-<!-- Web App / Home Screen icon -->
 <link rel="apple-touch-icon" href="https://i.postimg.cc/CKSDJ1sR/Untitled2392-20260825050308.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/CKSDJ1sR/Untitled2392-20260825050308.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="WAN SEA">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=info" />
 
 <style>
   * {
@@ -22,192 +23,134 @@
 
   html, body {
     height: 100%;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    background: linear-gradient(180deg, #a8d8f0 0%, #6bb8e0 45%, #3a9bc8 100%);
+    font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #1C1410;
+    color: #F5EDE8;
     overflow-x: hidden;
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 20% 15%, rgba(255,255,255,0.4) 0%, transparent 55%),
-      radial-gradient(ellipse at 80% 25%, rgba(180,230,255,0.3) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 85%, rgba(100,200,180,0.18) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
   .app {
-    position: relative;
-    z-index: 1;
     max-width: 480px;
     margin: 0 auto;
     min-height: 100%;
   }
 
-  /* iOS 6 navigation bar */
+  /* Top bar */
   .nav-bar {
     position: relative;
-    height: 44px;
-    background: linear-gradient(
-      to bottom,
-      #b8c6d9 0%,
-      #a0b2cc 48%,
-      #7e96b8 52%,
-      #5c7aa3 100%
-    );
-    border-bottom: 1px solid #3a5278;
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.35) inset,
-      0 -1px 0 rgba(0,0,0,0.15) inset,
-      0 2px 5px rgba(0,0,0,0.28);
+    height: 128px;
+    background: #2A1F1A;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 0 0 28px 28px;
     overflow: hidden;
   }
 
-  .nav-bar::before {
-    content: "";
+  .skyline {
     position: absolute;
-    top: 0;
+    bottom: 0;
     left: 0;
-    right: 0;
-    height: 50%;
-    background: linear-gradient(
-      to bottom,
-      rgba(255,255,255,0.55) 0%,
-      rgba(255,255,255,0.12) 70%,
-      rgba(255,255,255,0) 100%
-    );
+    width: 100%;
+    height: 78px;
+    display: flex;
+    align-items: flex-end;
     pointer-events: none;
   }
 
-  .nav-title {
+  .nav-content {
     position: relative;
     z-index: 2;
-    color: #ffffff;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-    text-shadow:
-      0 -1px 0 rgba(0,0,0,0.55),
-      0 1px 0 rgba(255,255,255,0.2);
-    text-align: center;
-    white-space: nowrap;
-    max-width: 70%;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .nav-title {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: #FFDBCC;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.55);
   }
 
   .info-btn {
     position: absolute;
-    right: 8px;
-    top: 7px;
+    right: 16px;
+    top: 18px;
     z-index: 3;
-    width: 30px;
-    height: 30px;
-    border-radius: 15px;
-    background: linear-gradient(to bottom, #9bb0cc 0%, #6e88ad 100%);
-    border: 1px solid #3d5274;
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.45) inset,
-      0 1px 2px rgba(0,0,0,0.3);
-    color: #fff;
-    font-size: 16px;
-    font-weight: 700;
-    font-style: italic;
-    font-family: Georgia, "Times New Roman", serif;
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    background: #3A2A22;
+    border: none;
+    color: #FF8A50;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    text-shadow: 0 -1px 0 rgba(0,0,0,0.4);
-    line-height: 1;
-    padding: 0;
   }
 
   .info-btn:active {
-    background: linear-gradient(to bottom, #6e88ad 0%, #5a7294 100%);
+    background: #4A3A32;
   }
 
-  /* content area */
+  .info-btn .material-symbols-outlined {
+    font-size: 22px;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  /* Content */
   .content {
-    padding: 14px 0 40px;
-    min-height: calc(100vh - 44px);
+    padding: 24px 16px 48px;
   }
 
-  /* blog divider / card – full width */
+  /* Blog cards */
   .blog {
-    position: relative;
-    width: 100%;
-    margin: 0 0 12px;
-    background: linear-gradient(
-      165deg,
-      rgba(255,255,255,0.88) 0%,
-      rgba(210,235,255,0.78) 45%,
-      rgba(150,205,240,0.72) 100%
-    );
-    border-top: 1px solid rgba(255,255,255,0.85);
-    border-bottom: 1px solid rgba(60,110,160,0.35);
-    box-shadow:
-      0 4px 14px rgba(30,80,120,0.18),
-      inset 0 2px 3px rgba(255,255,255,0.65),
-      inset 0 -3px 8px rgba(40,100,150,0.1);
+    background: #2A1F1A;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
     overflow: hidden;
-    transition: max-height 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
-                box-shadow 0.35s ease,
-                background 0.35s ease;
-    max-height: 130px;
+    transition: max-height 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+                box-shadow 0.3s ease;
+    max-height: 148px;
   }
 
   .blog.expanded {
     max-height: 520px;
-    box-shadow:
-      0 8px 24px rgba(30,80,120,0.28),
-      inset 0 2px 4px rgba(255,255,255,0.75),
-      inset 0 -4px 12px rgba(40,100,150,0.12);
-    background: linear-gradient(
-      165deg,
-      rgba(255,255,255,0.95) 0%,
-      rgba(220,240,255,0.9) 50%,
-      rgba(170,215,245,0.85) 100%
-    );
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
   }
 
   .blog-inner {
-    padding: 14px 16px 16px;
+    padding: 18px 18px 16px;
     position: relative;
   }
 
   .blog-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1a4a6e;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.7);
-    margin-bottom: 6px;
+    font-size: 17px;
+    font-weight: 500;
+    color: #FFDBCC;
+    margin-bottom: 8px;
   }
 
   .blog-short {
     font-size: 14px;
-    line-height: 1.4;
-    color: #2a5570;
-    margin-bottom: 12px;
-    padding-right: 78px;
+    line-height: 1.5;
+    color: #D0C3BC;
+    margin-bottom: 14px;
+    padding-right: 70px;
   }
 
   .blog-full {
     font-size: 14px;
-    line-height: 1.5;
-    color: #2a5570;
+    line-height: 1.55;
+    color: #D0C3BC;
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transition: max-height 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
-                opacity 0.3s ease 0.05s,
-                margin 0.3s ease;
+    transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.25s ease;
     margin-top: 0;
     white-space: pre-line;
   }
@@ -215,49 +158,40 @@
   .blog.expanded .blog-full {
     max-height: 360px;
     opacity: 1;
-    margin-top: 10px;
+    margin-top: 12px;
   }
 
-  /* more info button – sharp rectangle, small */
   .more-btn {
     position: absolute;
-    right: 12px;
-    bottom: 10px;
-    padding: 3px 8px;
-    border-radius: 0;
-    background: #4a7aa8;
-    border: 1px solid #2a5070;
-    box-shadow: none;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 600;
-    text-shadow: none;
+    right: 16px;
+    bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #3A2A22;
+    border: none;
+    color: #FF8A50;
+    font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
-    letter-spacing: 0.2px;
-    line-height: 1.2;
-    transition: background 0.12s ease;
   }
 
   .more-btn:active {
-    background: #3a6288;
+    background: #4A3A32;
   }
 
-  /* when one blog is expanded, hide the others */
   .content.has-expanded .blog:not(.expanded) {
     max-height: 0;
     opacity: 0;
     margin: 0;
-    border: none;
-    padding: 0;
     pointer-events: none;
-    transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.3s ease;
+    transition: max-height 0.3s ease, opacity 0.2s ease, margin 0.25s ease;
   }
 
-  /* ========== iOS 6 style alert ========== */
+  /* Overlay + alert */
   .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.45);
+    background: rgba(0,0,0,0.55);
     z-index: 100;
     display: flex;
     align-items: center;
@@ -273,85 +207,96 @@
   }
 
   .alert {
-    width: 270px;
-    background: linear-gradient(to bottom, #f8f8f8 0%, #e8e8e8 100%);
-    border-radius: 10px;
-    border: 1px solid rgba(0,0,0,0.35);
-    box-shadow:
-      0 8px 30px rgba(0,0,0,0.45),
-      0 1px 0 rgba(255,255,255,0.8) inset;
+    width: 300px;
+    background: #2A1F1A;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
     overflow: hidden;
-    transform: scale(0.01);
+    transform: scale(0.85);
     opacity: 0;
-  }
-
-  @keyframes ios6-bounce-in {
-    0%   { transform: scale(0.01); opacity: 0; }
-    50%  { transform: scale(1.12); opacity: 1; }
-    75%  { transform: scale(0.92); }
-    100% { transform: scale(1); opacity: 1; }
-  }
-
-  @keyframes ios6-bounce-out {
-    0%   { transform: scale(1); opacity: 1; }
-    100% { transform: scale(0.01); opacity: 0; }
+    transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1), opacity 0.25s ease;
   }
 
   .alert.show {
-    animation: ios6-bounce-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1) forwards;
+    transform: scale(1);
+    opacity: 1;
   }
 
   .alert.hide {
-    animation: ios6-bounce-out 0.22s ease-in forwards;
+    transform: scale(0.85);
+    opacity: 0;
   }
 
   .alert-body {
-    padding: 18px 16px 14px;
+    padding: 24px 22px 18px;
     text-align: center;
+  }
+
+  .alert-title {
+    font-size: 17px;
+    font-weight: 500;
+    color: #FFDBCC;
+    margin-bottom: 12px;
+    line-height: 1.3;
   }
 
   .alert-message {
     font-size: 14px;
-    line-height: 1.4;
-    color: #000;
-    font-weight: 500;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+    line-height: 1.55;
+    color: #D0C3BC;
   }
 
   .alert-buttons {
-    border-top: 1px solid #a0a0a0;
-    display: flex;
+    padding: 0 16px 16px;
   }
 
   .alert-btn {
-    flex: 1;
+    width: 100%;
     height: 44px;
     border: none;
-    background: linear-gradient(
-      to bottom,
-      #f4f4f4 0%,
-      #d8d8d8 50%,
-      #c8c8c8 51%,
-      #b8b8b8 100%
-    );
-    color: #007aff;
-    font-size: 17px;
-    font-weight: 700;
+    border-radius: 22px;
+    background: #3A2A22;
+    color: #FF8A50;
+    font-size: 15px;
+    font-weight: 500;
     cursor: pointer;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.5);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;
   }
 
   .alert-btn:active {
-    background: linear-gradient(to bottom, #c8c8c8 0%, #a8a8a8 100%);
+    background: #4A3A32;
   }
 </style>
 </head>
 <body>
   <div class="app">
     <div class="nav-bar">
-      <div class="nav-title">WAN SEA blog board</div>
-      <button class="info-btn" id="infoBtn" aria-label="Info">i</button>
+      <div class="skyline">
+        <div style="flex:1.1;height:26px;background:#14100D"></div>
+        <div style="flex:1.6;height:52px;background:#1A140F"></div>
+        <div style="flex:0.9;height:34px;background:#16120E"></div>
+        <div style="flex:2.1;height:68px;background:#1E1813"></div>
+        <div style="flex:1.2;height:30px;background:#14100D"></div>
+        <div style="flex:1.5;height:46px;background:#1A140F"></div>
+        <div style="flex:0.8;height:38px;background:#16120E"></div>
+        <div style="flex:1.8;height:60px;background:#1C1612"></div>
+        <div style="flex:1.0;height:28px;background:#14100D"></div>
+        <div style="flex:1.4;height:50px;background:#1A140F"></div>
+        <div style="flex:2.3;height:72px;background:#1E1813"></div>
+        <div style="flex:1.1;height:36px;background:#16120E"></div>
+        <div style="flex:1.7;height:54px;background:#1C1612"></div>
+        <div style="flex:0.95;height:32px;background:#14100D"></div>
+        <div style="flex:1.9;height:64px;background:#1E1813"></div>
+        <div style="flex:1.3;height:40px;background:#1A140F"></div>
+        <div style="flex:1.0;height:27px;background:#14100D"></div>
+      </div>
+
+      <div class="nav-content">
+        <div class="nav-title">WAN SEA blog board</div>
+      </div>
+
+      <button class="info-btn" id="infoBtn" aria-label="Info">
+        <span class="material-symbols-outlined">info</span>
+      </button>
     </div>
 
     <div class="content" id="blogList">
@@ -360,7 +305,7 @@
         <div class="blog-inner">
           <div class="blog-title">Welcome</div>
           <div class="blog-short">WAN SEA welcomes you to this amazing app!</div>
-          <div class="blog-full">WAN SEA welcomes you to this app and we hope  to go ahead and explain the blogs works
+          <div class="blog-full">WAN SEA welcomes you to this app and we hope to go ahead and explain the blogs works
 
 the blogs are meant for updates and potential planed streams for the affiliate and this is where you can get it! 
 It's recommended that you save it as a web app or bookmark if you want to save the URL because it is a bit long. 
@@ -392,12 +337,13 @@ in other notes older blogs will be deleted so you can always save them</div>
     </div>
   </div>
 
-  <!-- iOS 6 style popup -->
+  <!-- Shutdown / Info Alert -->
   <div class="overlay" id="overlay">
     <div class="alert" id="alert">
       <div class="alert-body">
-        <p class="alert-message">
-          this is a blog app for WAN SEATTLE! You can save the website as a Web app to make it look like an app but for now this is a simple app for blogs and updates for WAN SEA
+        <div class="alert-title" id="alertTitle">Another unmaintained project shutting down</div>
+        <p class="alert-message" id="alertMessage">
+          by January 1, 2027 you will not be able to visit this page as I will delete the github repo and you won't be able to access it.. this blog post idea was actually really amazing but I can't maintain it and add new post every single time. So until January 1, 2027, it will be sitting here for archive! No new updates to the blog will happen after the and after the design change
         </p>
       </div>
       <div class="alert-buttons">
@@ -411,10 +357,21 @@ in other notes older blogs will be deleted so you can always save them</div>
     const overlay = document.getElementById('overlay');
     const alertBox = document.getElementById('alert');
     const okBtn = document.getElementById('okBtn');
+    const alertTitle = document.getElementById('alertTitle');
+    const alertMessage = document.getElementById('alertMessage');
     const blogList = document.getElementById('blogList');
 
-    // Info popup
-    function showAlert() {
+    // Original info text (for the info button)
+    const infoTitle = "About this app";
+    const infoText = "this is a blog app for WAN SEATTLE! You can save the website as a Web app to make it look like an app but for now this is a simple app for blogs and updates for WAN SEA";
+
+    // Shutdown notice (shown on first load)
+    const shutdownTitle = "Another unmaintained project shutting down";
+    const shutdownText = "by January 1, 2027 you will not be able to visit this page as I will delete the github repo and you won't be able to access it.. this blog post idea was actually really amazing but I can't maintain it and add new post every single time. So until January 1, 2027, it will be sitting here for archive! No new updates to the blog will happen after the and after the design change";
+
+    function showAlert(title, message) {
+      alertTitle.textContent = title;
+      alertMessage.textContent = message;
       overlay.classList.add('visible');
       alertBox.classList.remove('hide');
       alertBox.classList.add('show');
@@ -426,10 +383,21 @@ in other notes older blogs will be deleted so you can always save them</div>
       setTimeout(() => {
         overlay.classList.remove('visible');
         alertBox.classList.remove('hide');
-      }, 220);
+      }, 250);
     }
 
-    infoBtn.addEventListener('click', showAlert);
+    // Show shutdown notice on first load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        showAlert(shutdownTitle, shutdownText);
+      }, 400);
+    });
+
+    // Info button shows the original about text
+    infoBtn.addEventListener('click', () => {
+      showAlert(infoTitle, infoText);
+    });
+
     okBtn.addEventListener('click', hideAlert);
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay) hideAlert();
